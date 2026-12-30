@@ -74,6 +74,8 @@ at module level, so load order cannot matter.
   out of `draw`.
 - `game.state` is one of `title`, `intro`, `play`, `dying`, `clear`, `paused`,
   `over` or `win`. Change it through `setState`, which also toggles the UI.
+- In normal mode Wick follows `input.heading` after the key is released, until he is
+  blocked. In easy mode the keyboard never sets it, so he stops on release.
 - Foe types are `murk` (tunnels only, digs when stuck), `borer` (digs, from
   level 3) and `wisp` (passes through soil, from level 5).
 - A geode falling two or more cells cracks, stuns nearby foes and leaves a star.

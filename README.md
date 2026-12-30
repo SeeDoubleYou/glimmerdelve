@@ -18,14 +18,15 @@ creatures that follow you.
 - Four power-ups: Flare, Frost, Swift and Pull
 - Crystal chains, a rechargeable light bolt, and geodes that crack open when
   they fall two or more cells
-- Easy mode with more lives and slower, fewer enemies
+- Easy mode with more lives, slower and fewer enemies, and a Wick who only moves
+  while you hold a key
 - Music and sound effects generated live in the browser
 
 ## Controls
 
 | Input | Action |
 | --- | --- |
-| Arrows or WASD | Dig and move |
+| Arrow keys or WASD | Dig and move. Wick keeps going until he is blocked or you turn |
 | Space | Fire the light bolt, then wait for it to recharge |
 | P or Escape | Pause |
 | M | Mute everything |

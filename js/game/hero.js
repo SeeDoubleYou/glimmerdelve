@@ -39,6 +39,7 @@ function chooseHero() {
   if (w >= 0) {
     hero.dir = w;
     if (canGo(w, true)) return w;
+    input.heading = -1; // blocked: wait for a new direction
   }
   return -1;
 }

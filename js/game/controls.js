@@ -23,6 +23,7 @@ addEventListener('keydown', (e) => {
       input.held.unshift(d);
       input.buffered = d;
       input.bufferTime = 0.16;
+      if (!game.easy) input.heading = d; // easy mode only moves while a key is held
     }
   }
   if (e.repeat) return;
@@ -38,6 +39,7 @@ addEventListener('keyup', (e) => {
   if (e.code in KEYS) {
     const d = KEYS[e.code];
     for (let i = input.held.length; i--;) if (input.held[i] === d) input.held.splice(i, 1);
+    if (!game.easy && input.held.length) input.heading = input.held[0];
   }
 });
 addEventListener('blur', () => {
@@ -59,7 +61,7 @@ addEventListener('pointermove', (e) => {
   const dx = e.clientX - touch.x,
     dy = e.clientY - touch.y;
   if (Math.hypot(dx, dy) > 22) {
-    input.swipe = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 2) : dy > 0 ? 1 : 3;
+    input.heading = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 2) : dy > 0 ? 1 : 3;
     touch = { x: e.clientX, y: e.clientY, moved: true };
   }
 });

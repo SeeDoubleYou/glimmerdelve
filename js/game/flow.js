@@ -24,7 +24,7 @@ function fadeTo(fn) {
 }
 
 export function intro(first) {
-  input.swipe = -1;
+  input.heading = -1;
   setState('intro', first ? 1.9 : 1.1);
   banner(
     first ? LEVELS[game.level].name : 'Try again',
