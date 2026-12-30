@@ -48,8 +48,7 @@ function drawHero(dt, flare) {
   hero.walk = (hero.walk || 0) + (run ? dt * 17 : 0);
   for (const l of h.legs) l.rotation.z = run ? Math.sin(hero.walk + l.userData.p) * 0.65 : 0;
   h.body.position.y = run ? Math.abs(Math.sin(hero.walk)) * 0.03 : Math.sin(t * 2.2) * 0.012;
-  h.horn.rotation.x = 0;
-  h.horn.rotation.y += dt * (run ? 18 : 1);
+  h.horn.rotation.x += dt * (run ? 18 : 1); // x is the long axis, so the drill spins like a bit
   h.wings.forEach((w, i) => {
     w.rotation.x =
       (i ? 1 : -1) * (0.28 + (world.live.kind === 'swift' ? 0.35 + Math.sin(t * 60) * 0.15 : 0));
