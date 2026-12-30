@@ -1,6 +1,5 @@
 import './game/controls.js';
-import { offerContinue } from './game/flow.js';
-import { loadLevel } from './game/level.js';
+import { loadTitleScene, offerContinue } from './game/flow.js';
 import { game } from './game/state.js';
 import { update } from './game/update.js';
 import { draw } from './render/draw.js';
@@ -37,7 +36,7 @@ function frame(now) {
 }
 
 addEventListener('resize', resize);
-loadLevel(0);
+loadTitleScene();
 resize();
 offerContinue();
 $('fade').style.opacity = 0;

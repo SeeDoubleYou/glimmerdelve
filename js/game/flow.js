@@ -136,10 +136,16 @@ export function togglePause() {
   }
 }
 
+/** Level 1 behind the title, with Wick in the open tunnel so that his drill is in view. */
+export function loadTitleScene() {
+  loadLevel(0);
+  Object.assign(hero, { c: 9, r: 4, nc: 9, nr: 4, x: 9, y: 4 });
+}
+
 export function toTitle() {
   fadeTo(() => {
     game.easy = false;
-    loadLevel(0);
+    loadTitleScene();
     setState('title');
     unbanner();
     offerContinue();
